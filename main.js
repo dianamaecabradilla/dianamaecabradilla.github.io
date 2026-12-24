@@ -77,15 +77,6 @@ function makePc(project) {
 }
 
 for (const project of PROJECTS) {
-  const links = el("p", { className: "links" });
-  const addLink = (href, text) => {
-    const link = el("a", { href, textContent: text });
-    link.setAttribute("aria-label", `${text}: ${project.name}`);
-    links.append(link);
-  };
-  if (project.demo) addLink(project.demo, "Open full size");
-  if (project.code) addLink(project.code, "View code");
-
   const article = el(
     "article",
     { id: project.id, tabIndex: -1 },
@@ -93,12 +84,15 @@ for (const project of PROJECTS) {
       "div",
       { className: "details" },
       el("h3", { textContent: project.name }),
-      el("p", { textContent: project.description }),
-      el("p", { className: "tech", textContent: project.tech.join(", ") }),
-      links
+      el("p", { textContent: project.description })
     )
   );
-  if (project.demo) article.append(makePc(project));
+  if (project.demo) {
+    const link = el("a", { href: project.demo, textContent: "Open full size" });
+    link.setAttribute("aria-label", `Open full size: ${project.name}`);
+    article.firstChild.append(el("p", { className: "links" }, link));
+    article.append(makePc(project));
+  }
   list.append(article);
 }
 

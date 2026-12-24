@@ -10,8 +10,6 @@ const PROJECTS = [
     id: "cookbook-api",
     name: "Filipino Cookbook API",
     description: "A REST API for Filipino recipes.",
-    tech: ["PHP", "Slim Framework", "MySQL"],
-    code: "https://github.com/dianamaecabradilla/filipino-cookbook-api-cabradilla",
     demo: "demos/cookbook-api/index.html",
     note: "Pick an endpoint. Uses sample data."
   },
@@ -19,8 +17,6 @@ const PROJECTS = [
     id: "cookbook-client",
     name: "Filipino Cookbook Client",
     description: "Search, view and add Filipino dishes.",
-    tech: ["JavaScript", "HTML", "CSS"],
-    code: "https://github.com/dianamaecabradilla/filipino-cookbook-client-cabradilla",
     demo: "demos/cookbook-client/index.html",
     note: "Search for a dish. Uses sample data."
   },
@@ -28,8 +24,6 @@ const PROJECTS = [
     id: "net-breach",
     name: "Net Breach Firewall Runner",
     description: "Dodge firewalls, grab data, beat your best score.",
-    tech: ["JavaScript", "HTML Canvas", "Web Audio API", "Tailwind CSS"],
-    code: "https://github.com/dianamaecabradilla/dianamaecabradilla.github.io/tree/main/games/net-breach",
     demo: "games/net-breach/index.html",
     note: "Move to steer. Click or tap to play."
   }
