@@ -8,7 +8,8 @@ It is plain HTML, CSS and JavaScript, so there is nothing to install. Open `inde
 
 1. Open `projects.js`.
 2. Copy one `{ ... }` block, paste it at the end of the list, and edit the text. Give it a unique `id`. Set `demo` to the page you want on the project's PC screen.
-3. Commit and push. GitHub Pages updates the site in a minute or two.
+3. In `index.html`, raise the number after `projects.js?v=`. The new address makes browsers load the new file instead of an old copy. Do the same for `main.js` or `style.css` when you change them.
+4. Commit and push. GitHub Pages updates the site in a minute or two.
 
 ## Project demos
 
