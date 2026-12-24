@@ -13,7 +13,7 @@ const PROJECTS = [
     name: "Net Breach Firewall Runner",
     steps: [
       ["ship", "Move your mouse or finger to steer."],
-      ["firewall", "Dodge the red firewalls. Three hits and it’s over."],
+      ["firewall", "Dodge the red firewalls. Four hits and it’s over."],
       ["data", "Grab blue data to build your combo."],
       ["locked", "Shoot pink blocks with a click, Space or PULSE."]
     ],
