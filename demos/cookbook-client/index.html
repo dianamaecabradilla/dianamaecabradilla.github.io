@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filipino Cookbook Client — Cabradilla</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="vendor/css/fontawesome.min.css">
+    <link rel="stylesheet" href="vendor/css/solid.min.css">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<div id="app">
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="header-top">
+            <div class="header-brand">
+                <div class="brand-icon"><i class="fas fa-utensils"></i></div>
+                <div>
+                    <h1>Filipino Cookbook</h1>
+                </div>
+            </div>
+            <div class="header-meta">
+                <div class="meta-item">
+                    <span class="meta-label">API Client Developer</span>
+                    <span class="meta-value">Diana Mae C. Cabradilla</span>
+                </div>
+                <div class="meta-divider"></div>
+                <div class="meta-item">
+                    <span class="meta-label">Developer</span>
+                    <span class="meta-value">Ramses Rio C. Rivera</span>
+                </div>
+
+            </div>
+        </div>
+        <div class="header-bottom">
+            <span class="header-info"><i class="fas fa-info-circle"></i> Demo with sample data. The full app uses Ramses Rio C. Rivera's API with Bearer Token authentication</span>
+            <span id="checkResult" class="check-result"></span>
+        </div>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main class="main">
+
+        <!-- Token -->
+        <section class="card token-card">
+            <div class="token-fields">
+                <div class="token-field">
+                    <span class="token-field-label"><i class="fas fa-key"></i> API Token</span>
+                    <input type="text" id="authToken" value="demo-token">
+                </div>
+                <div class="token-field">
+                    <span class="token-field-label"><i class="fas fa-link"></i> Base URL</span>
+                    <input type="text" id="baseUrl" value="http://localhost/filipino-cookbook-api/public/api">
+                </div>
+                <div class="token-btn-col">
+                    <span class="token-field-label">&nbsp;</span>
+                    <button class="btn-check-token-sm" id="checkTokenBtn"><i class="fas fa-plug"></i> Check</button>
+                </div>
+            </div>
+            <div class="token-status">
+                <div class="api-status" id="apiStatus">
+                    <span class="status-dot offline"></span>
+                    <span id="statusText">Checking API...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="stats-row" id="statsRow">
+            <div class="stat-card">
+                <div class="stat-icon foods"><i class="fas fa-drumstick-bite"></i></div>
+                <div><span class="stat-num" id="statFoods">—</span><span class="stat-lbl">Foods</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon cats"><i class="fas fa-tags"></i></div>
+                <div><span class="stat-num" id="statCats">—</span><span class="stat-lbl">Categories</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon ings"><i class="fas fa-carrot"></i></div>
+                <div><span class="stat-num" id="statIngs">—</span><span class="stat-lbl">Ingredients</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon oris"><i class="fas fa-map-marker-alt"></i></div>
+                <div><span class="stat-num" id="statOris">—</span><span class="stat-lbl">Origins</span></div>
+            </div>
+        </section>
+
+        <!-- Search -->
+        <section class="card search-card">
+            <div class="search-header">
+                <h3><i class="fas fa-search"></i> Find a Dish</h3>
+            </div>
+            <div class="search-body">
+                <div class="search-bar">
+                    <i class="fas fa-utensils search-bar-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Search by name — e.g., Adobo, Sinigang, Bicol Express..." class="search-field">
+                    <button class="btn btn-primary" id="searchBtn"><i class="fas fa-search"></i> Search</button>
+                </div>
+                <div id="searchInfo" class="search-info"></div>
+            </div>
+        </section>
+
+        <!-- All Foods -->
+        <section class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-list"></i> All Foods</h3>
+                <div class="card-actions">
+                    <span class="count-badge" id="foodsCount"></span>
+                    <div class="view-toggle" id="viewToggle">
+                        <button class="view-btn active" data-view="card" title="Card View"><i class="fas fa-th-large"></i></button>
+                        <button class="view-btn" data-view="table" title="Table View"><i class="fas fa-table"></i></button>
+                    </div>
+                    <input type="text" id="foodsFilter" class="filter-input" placeholder="Filter...">
+                    <button class="btn btn-primary btn-sm" id="openAddFoodBtn"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+            <div class="card-body" id="foodsContainer">
+                <div class="loading-state"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+            </div>
+        </section>
+
+        <!-- Categories + Origins -->
+        <div class="two-col">
+            <section class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-tags"></i> Categories</h3>
+                </div>
+                <div class="card-body" id="catsContainer">
+                    <div class="loading-state"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+                </div>
+            </section>
+            <section class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-map-marker-alt"></i> Origins</h3>
+                </div>
+                <div class="card-body" id="orisContainer">
+                    <div class="loading-state"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Ingredients -->
+        <section class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-carrot"></i> Ingredients <span class="count-badge" id="ingsCount"></span></h3>
+                <div class="card-actions">
+                    <input type="text" id="ingsFilter" class="filter-input" placeholder="Filter ingredients...">
+                </div>
+            </div>
+            <div class="card-body" id="ingsContainer">
+                <div class="loading-state"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+            </div>
+        </section>
+
+        <!-- Floating Add Button -->
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p>Filipino Cookbook Client &mdash; Cabradilla &bull; Powered by Ramses Rio C. Rivera's API</p>
+    </footer>
+</div>
+
+    <!-- ===== FOOD DETAIL MODAL ===== -->
+    <div class="modal-overlay" id="foodModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Food Details</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- ===== ADD FOOD MODAL ===== -->
+    <div class="modal-overlay" id="addFoodModal">
+        <div class="modal modal-form">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> Add a New Dish</h3>
+                <button class="modal-close" id="addFoodModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addFoodForm" class="grid-form">
+                    <div class="form-row-3">
+                        <div class="field">
+                            <label>Food Name <span class="req">*</span></label>
+                            <input type="text" id="foodName" placeholder="e.g., Chicken Adobo" required>
+                        </div>
+                        <div class="field">
+                            <label>Category <span class="req">*</span></label>
+                            <select id="categoryId" required><option value="">— Select —</option></select>
+                        </div>
+                        <div class="field">
+                            <label>Origin <span class="req">*</span></label>
+                            <select id="originId" required><option value="">— Select —</option></select>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Ingredients <span class="req">*</span></label>
+                        <div id="ingredientIds" class="ingredient-checkboxes"></div>
+                    </div>
+                    <div class="field">
+                        <label>Instructions <span class="req">*</span></label>
+                        <textarea id="instructions" rows="4" placeholder="Step-by-step cooking instructions..." required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="reset" class="btn btn-secondary btn-sm"><i class="fas fa-undo"></i> Reset</button>
+                        <button type="submit" class="btn btn-primary" id="submitFoodBtn"><i class="fas fa-plus"></i> Add Food</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div id="toast" class="toast"></div>
+
+    <script src="../cookbook-api/api.js"></script>
+    <script src="js/demo.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -63,7 +63,7 @@
             }
         }
         playTone(freq, type = 'sine', duration = 0.1, volume = 0.1, slideTo = null) {
-            if (!this.enabled || !this.ctx) return;
+            if (!this.enabled || !this.ctx || autopilot) return;
             try {
                 const osc = this.ctx.createOscillator();
                 const gain = this.ctx.createGain();
@@ -125,6 +125,7 @@
     };
 
     let gameState = STATE.MENU;
+    let autopilot = false; // the game plays itself while previewed on the portfolio
     let width = 600;
     let height = 700;
     let dpr = 1;
@@ -364,7 +365,7 @@
     }
 
     function startGame() {
-        audio.init();
+        if (!autopilot) audio.init();
         clearInput();
         resetGame();
         gameState = STATE.PLAYING;
@@ -396,6 +397,10 @@
     }
 
     function endGame() {
+        if (autopilot) {
+            startGame();
+            return;
+        }
         gameState = STATE.GAMEOVER;
         clearInput();
         btnPause.classList.add('hidden');
@@ -584,6 +589,8 @@
 
         // Grid scroll
         gridScrollY = (gridScrollY + worldDt * (220 + level * 22)) % 48;
+
+        if (autopilot) steerAutopilot();
 
         // Player Movement (Keyboard or Pointer)
         if (keys.left) {
@@ -1078,6 +1085,59 @@
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) pauseIfPlaying();
     });
+
+    // --- Portfolio Preview ---
+    // Heads for the emptiest column, leaning towards pickups, and shoots what it lines up with
+    function steerAutopilot() {
+        const isBlock = (e) => e.type === 'firewall' || e.type === 'encrypted';
+        let best = player.x;
+        let bestCost = Infinity;
+        for (let i = 0; i <= 16; i++) {
+            const x = 30 + (width - 60) * (i / 16);
+            let cost = Math.abs(x - player.x) * 0.02;
+            for (const e of entities) {
+                const gap = player.y + 30 - e.y;
+                if (gap < 0) continue;
+                const near = 1 - Math.min(1, gap / height);
+                const across = Math.abs(x - e.x);
+                if (isBlock(e)) {
+                    if (across < (e.w + player.w) / 2 + 8) cost += e.type === 'firewall' || near > 0.6 ? 20 + near * 80 : 0;
+                } else if (across < 24) {
+                    cost -= 8;
+                }
+            }
+            if (cost < bestCost) {
+                bestCost = cost;
+                best = x;
+            }
+        }
+        player.targetX = best;
+        if (entities.some(e => e.type === 'encrypted' && e.y > 0 && Math.abs(e.x - player.x) < 18)) firePulse();
+    }
+
+    if (window.parent !== window) {
+        window.addEventListener('message', (e) => {
+            if (e.source !== window.parent) return;
+            if (e.data === 'preview') {
+                if (gameState === STATE.MENU) {
+                    autopilot = true;
+                    startGame();
+                } else if (autopilot && gameState === STATE.PAUSED) {
+                    togglePause();
+                }
+            } else if (e.data === 'use' && autopilot) {
+                autopilot = false;
+                resetGame();
+                gameState = STATE.MENU;
+                overlayPause.classList.add('hidden');
+                overlayStart.classList.remove('hidden');
+                btnPause.classList.add('hidden');
+                updateHUD();
+            } else if (e.data === 'rest') {
+                pauseIfPlaying();
+            }
+        });
+    }
 
     // --- Boot ---
     window.onload = function () {
