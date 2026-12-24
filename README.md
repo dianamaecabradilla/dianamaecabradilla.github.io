@@ -1,0 +1,11 @@
+# Portfolio
+
+My portfolio website: https://dianamaecabradilla.github.io
+
+It is plain HTML, CSS and JavaScript, so there is nothing to install. Open `index.html` to preview it.
+
+## Add a project
+
+1. Open `projects.js`.
+2. Copy one `{ ... }` block, paste it at the end of the list, and edit the text. Give it a unique `id`.
+3. Commit and push. GitHub Pages updates the site in a minute or two.
