@@ -18,6 +18,6 @@ const PROJECTS = [
       ["locked", "Shoot pink blocks with a click, Space or PULSE."]
     ],
     demo: "games/net-breach/index.html",
-    note: "Click or tap to play."
+    note: ""
   }
 ];
