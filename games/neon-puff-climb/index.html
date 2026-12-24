@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Puff Climb</title>
+  <meta name="description" content="A cute hill-climbing game. Drive a neon buggy, land flips and upgrade it in the garage.">
+  <meta name="theme-color" content="#120926">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- HUD -->
+  <div class="hud" id="hud" style="display:none;">
+    <div class="hud-group">
+      <div class="pill magenta bar-pill" title="Battery Cell">
+        <span>🔋</span>
+        <div class="bar-track"><div class="bar-fill" id="batteryFill"></div></div>
+      </div>
+      <div class="pill bar-pill speed-pill" title="Speed / Boost">
+        <span>⚡</span>
+        <div class="bar-track"><div class="bar-fill speed-fill" id="speedFill"></div></div>
+      </div>
+      <div class="pill yellow" title="Energy Chips">
+        <span>💎</span>
+        <span id="coinText">0</span>
+      </div>
+    </div>
+
+    <div class="hud-group">
+      <div class="pill" title="Flips">
+        <span>🌀</span>
+        <span id="flipText">0</span>
+      </div>
+      <div class="pill" title="Distance">
+        <span>📏</span>
+        <span id="distText">0m</span>
+      </div>
+      <button class="icon-btn" id="muteBtn" aria-label="Toggle Sound">🔊</button>
+      <button class="icon-btn" id="pauseBtn" aria-label="Pause">⏸️</button>
+    </div>
+  </div>
+
+  <!-- On-screen Pedals -->
+  <div class="pedals" id="pedals" style="display:none;">
+    <button class="pedal-btn pedal-brake" id="brakeBtn" aria-label="Brake, or tilt back in the air">
+      <div class="pedal-grip"></div>
+      <div class="pedal-grip"></div>
+      <span>BRAKE</span>
+    </button>
+    <button class="pedal-btn pedal-gas" id="gasBtn" aria-label="Gas, or tilt forward in the air">
+      <div class="pedal-grip"></div>
+      <div class="pedal-grip"></div>
+      <span>GAS</span>
+    </button>
+  </div>
+
+  <!-- Start Screen -->
+  <div class="overlay" id="startOverlay">
+    <div class="start-wrap">
+      <div class="title-badge">
+        <h1 class="game-title">NEON PUFF CLIMB</h1>
+        <p class="game-subtitle">Cute cyber-buggy · Neon hills · Synthwave vibes</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-play" id="startPlayBtn">▶ PLAY</button>
+        <button class="btn btn-magenta" id="startGarageBtn">🛠️ GARAGE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Overlay -->
+  <div class="overlay overlay-backdrop hidden" id="gameOverOverlay">
+    <div class="card">
+      <h2 id="goTitle">SIGNAL LOST</h2>
+      <p class="reason" id="goReason">Puff bonked its visor!</p>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Dist</div>
+          <div class="stat-val" id="goDist">0m</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Best</div>
+          <div class="stat-val" id="goBest">0m</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Flips</div>
+          <div class="stat-val" id="goFlips">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Chips</div>
+          <div class="stat-val" id="goCoins">+0</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-play" id="retryBtn">↻ RETRY</button>
+        <button class="btn btn-magenta" id="goGarageBtn">🛠️ GARAGE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cyber Garage Overlay -->
+  <div class="overlay overlay-backdrop hidden" id="garageOverlay">
+    <div class="card">
+      <h2>CYBER GARAGE</h2>
+      <p class="reason">Energy Chips: <strong style="color:#FFE66D;">💎 <span id="garageCoins">0</span></strong></p>
+      <div class="upgrade-list" id="upgradeList"></div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="garageCloseBtn">BACK</button>
+        <button class="btn btn-play" id="garagePlayBtn">▶ DRIVE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div class="overlay overlay-backdrop hidden" id="pauseOverlay">
+    <div class="card">
+      <h2>PAUSED</h2>
+      <p class="reason">Recharging synthwave vibes...</p>
+      <div class="btn-row">
+        <button class="btn btn-play" id="resumeBtn">▶ RESUME</button>
+        <button class="btn btn-ghost" id="pauseHomeBtn">🏠 MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

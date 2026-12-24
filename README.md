@@ -10,6 +10,6 @@ It is plain HTML, CSS and JavaScript, so there is nothing to install. Open `inde
 2. Copy one `{ ... }` block, paste it at the end of the list, and edit the text. Give it a unique `id`. Set `demo` to the page you want on the project's PC screen.
 3. Commit and push. GitHub Pages updates the site in a minute or two.
 
-## Project demo
+## Project demos
 
-The PC on the home page runs the real game from `games/net-breach/` in a frame. It plays itself until someone steers or clicks.
+Each PC on the home page runs the real game from `games/` in a frame. It plays itself until someone clicks, taps or presses a key.

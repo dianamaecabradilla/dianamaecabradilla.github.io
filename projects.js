@@ -19,5 +19,17 @@ const PROJECTS = [
     ],
     demo: "games/net-breach/index.html",
     note: ""
+  },
+  {
+    id: "neon-puff-climb",
+    name: "Neon Puff Climb",
+    steps: [
+      ["buggy", "Hold GAS or the right arrow to drive."],
+      ["tilt", "Let go in the air to land on your wheels."],
+      ["battery", "Grab batteries to keep going."],
+      ["chip", "Collect chips to upgrade your car."]
+    ],
+    demo: "games/neon-puff-climb/index.html",
+    note: ""
   }
 ];
