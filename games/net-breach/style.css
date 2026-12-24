@@ -210,3 +210,9 @@ canvas {
 @media (prefers-reduced-motion: reduce) {
     .animate-pulse-slow { animation: none; }
 }
+
+/* Portfolio preview: swipes scroll the page until the game is used */
+.previewing,
+.previewing * {
+    touch-action: pan-y !important;
+}

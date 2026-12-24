@@ -1113,3 +1113,7 @@ body.show-cards .view-card { display: block; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+
+/* Portfolio preview: let the wheel and swipes scroll the portfolio until the app is used */
+html.previewing { overflow: hidden; scrollbar-gutter: stable; }
+html.previewing body { overflow: visible; }

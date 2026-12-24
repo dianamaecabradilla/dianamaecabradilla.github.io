@@ -23,10 +23,18 @@
       <p>I’m an IT student from La Union, Philippines. I build web apps and the APIs behind them.</p>
       <a class="button" href="#projects">See my projects</a>
     </div>
-    <figure class="vine">
-      <svg id="cluster" viewBox="0 0 400 470" role="group" aria-label="Bunch of grapes, one ripe grape per project"></svg>
-      <figcaption id="caption" aria-live="polite">Each ripe grape is a project.</figcaption>
-    </figure>
+    <div class="exchange">
+      <section class="app" aria-label="Recipe app">
+        <h2>What are we cooking?</h2>
+        <div id="dishes" role="group" aria-label="Dishes"></div>
+        <div id="recipe" role="status"></div>
+      </section>
+      <div class="wire" aria-hidden="true"><span>request</span><i id="signal"></i><span>response</span></div>
+      <section class="api" aria-label="Cookbook API">
+        <p><span id="request"></span> <b id="code"></b></p>
+        <pre id="reply" tabindex="0" aria-label="API response"></pre>
+      </section>
+    </div>
   </header>
 
   <main>
@@ -39,13 +47,13 @@
     <section id="about">
       <h2>About</h2>
       <div>
-        <p>La Union’s town of Bauang is known for its grapes, which is why my projects grow on a vine. The green ones are waiting for projects I haven’t added yet.</p>
-        <p>So far I’ve worked with PHP, MySQL, JavaScript, HTML and CSS, and I use Git and GitHub to manage my code.</p>
+        <p>I work with PHP, MySQL, JavaScript, HTML, CSS and Git.</p>
         <a class="button" href="https://github.com/dianamaecabradilla">Find me on GitHub</a>
       </div>
     </section>
   </main>
 
+  <script src="demos/cookbook-api/api.js"></script>
   <script src="projects.js"></script>
   <script src="main.js"></script>
 </body>

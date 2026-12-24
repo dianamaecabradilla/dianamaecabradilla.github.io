@@ -86,6 +86,8 @@ pre {
 .string { color: #d6ea8d; }
 .number { color: #ffc48a; }
 
+.previewing :is(aside, main, pre, #routes) { overflow: hidden !important; }
+
 @media (max-width: 640px) {
   body { grid-template: auto 1fr / 1fr; }
   aside { padding: 0.75rem; overflow: hidden; }

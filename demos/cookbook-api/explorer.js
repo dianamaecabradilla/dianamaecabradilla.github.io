@@ -89,21 +89,10 @@ $("form").addEventListener("submit", (event) => {
 select(1);
 send();
 
-// On the portfolio, step through a few endpoints until the visitor takes over.
-if (window.parent !== window) {
-  const tour = [2, 5, 8, 3, 1];
-  let step = 0;
-  let timer = null;
-  let used = false;
-  window.addEventListener("message", (event) => {
-    if (event.source !== window.parent) return;
-    clearInterval(timer);
-    if (event.data === "use") used = true;
-    if (event.data === "preview" && !used) {
-      timer = setInterval(() => {
-        select(tour[step++ % tour.length]);
-        send();
-      }, 2600);
-    }
-  });
-}
+startTour(
+  [2, 5, 8, 3, 1].map((route) => () => {
+    select(route);
+    send();
+  }),
+  2600
+);

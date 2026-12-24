@@ -126,6 +126,7 @@
 
     let gameState = STATE.MENU;
     let autopilot = false; // the game plays itself while previewed on the portfolio
+    let guest = false;     // a visitor's mouse is steering the preview
     let width = 600;
     let height = 700;
     let dpr = 1;
@@ -1111,11 +1112,14 @@
                 best = x;
             }
         }
-        player.targetX = best;
+        if (!guest) player.targetX = best;
         if (entities.some(e => e.type === 'encrypted' && e.y > 0 && Math.abs(e.x - player.x) < 18)) firePulse();
     }
 
     if (window.parent !== window) {
+        const root = document.documentElement;
+        root.classList.add('previewing'); // swipes scroll the portfolio until the game is used
+
         window.addEventListener('message', (e) => {
             if (e.source !== window.parent) return;
             if (e.data === 'preview') {
@@ -1125,18 +1129,30 @@
                 } else if (autopilot && gameState === STATE.PAUSED) {
                     togglePause();
                 }
-            } else if (e.data === 'use' && autopilot) {
-                autopilot = false;
-                resetGame();
-                gameState = STATE.MENU;
-                overlayPause.classList.add('hidden');
-                overlayStart.classList.remove('hidden');
-                btnPause.classList.add('hidden');
-                updateHUD();
             } else if (e.data === 'rest') {
                 pauseIfPlaying();
             }
         });
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && autopilot && gameState === STATE.PAUSED) togglePause();
+        });
+
+        // Hovering steers the preview. A click, tap or key press starts a real run.
+        root.addEventListener('pointermove', (e) => { guest = e.pointerType === 'mouse'; });
+        root.addEventListener('pointerleave', () => { guest = false; });
+        const takeOver = () => {
+            root.classList.remove('previewing');
+            if (!autopilot) return;
+            autopilot = false;
+            startGame();
+        };
+        // A touch may be the start of a page swipe, so it only counts once it becomes a tap
+        window.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') takeOver(); }, true);
+        window.addEventListener('click', takeOver, true);
+        window.addEventListener('keydown', (e) => {
+            if (!['Tab', 'Shift', 'Control', 'Alt', 'Meta', 'Escape'].includes(e.key)) takeOver();
+        }, true);
+        window.addEventListener('blur', () => root.classList.add('previewing'));
     }
 
     // --- Boot ---

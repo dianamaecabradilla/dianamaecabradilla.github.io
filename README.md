@@ -16,6 +16,7 @@ Each PC on the home page runs a real page, shown in a frame:
 
 - `demos/cookbook-api/`: a request explorer. `api.js` is a browser copy of the API's routes and sample data, because GitHub Pages can't run PHP or MySQL.
 - `demos/cookbook-client/`: the real client app, connected to that same copy.
-- `games/net-breach/`: the game, which plays itself until someone clicks the screen.
+- `games/net-breach/`: the game, which plays itself until someone steers or clicks.
+- `demos/preview.js`: the short tour the two cookbook demos play until someone uses them.
 
 If you change the API or client projects, update their demos here too.
