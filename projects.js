@@ -7,20 +7,6 @@
 */
 const PROJECTS = [
   {
-    id: "cookbook-api",
-    name: "Filipino Cookbook API",
-    description: "A REST API for Filipino recipes.",
-    demo: "demos/cookbook-api/index.html",
-    note: "Pick an endpoint. Uses sample data."
-  },
-  {
-    id: "cookbook-client",
-    name: "Filipino Cookbook Client",
-    description: "Search, view and add Filipino dishes.",
-    demo: "demos/cookbook-client/index.html",
-    note: "Search for a dish. Uses sample data."
-  },
-  {
     id: "net-breach",
     name: "Net Breach Firewall Runner",
     description: "Dodge firewalls, grab data, beat your best score.",

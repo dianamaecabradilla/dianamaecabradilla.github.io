@@ -1,4 +1,4 @@
-// Draws the project list from projects.js and runs the app-to-API demo at the top of the page.
+// Draws the project list from projects.js.
 const list = document.getElementById("project-list");
 
 function el(tag, props = {}, ...children) {
@@ -9,6 +9,13 @@ function el(tag, props = {}, ...children) {
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
+// The satin bow tied on top of each PC, drawn once in index.html.
+function topBow() {
+  const bow = el("div", { className: "top-bow", innerHTML: '<svg class="bow"><use href="#bow-satin"/></svg>' });
+  bow.setAttribute("aria-hidden", "true");
+  return bow;
+}
+
 // A PC that switches on when it scrolls into view and runs the project on its screen.
 // The project previews itself, and responds to the mouse, touch and keyboard at any time.
 function makePc(project) {
@@ -18,7 +25,7 @@ function makePc(project) {
   const pc = el(
     "div",
     { className: "pc" },
-    el("div", { className: "monitor" }, screen, power),
+    el("div", { className: "monitor" }, topBow(), screen, power),
     el("div", { className: "stand" })
   );
   if (project.note) pc.append(el("p", { className: "note", textContent: project.note }));
@@ -94,51 +101,6 @@ for (const project of PROJECTS) {
     article.append(makePc(project));
   }
   list.append(article);
-}
-
-// Picking a dish sends a request down the wire to the API, and its reply comes back up as a recipe.
-{
-  const $ = (id) => document.getElementById(id);
-  const DISHES = [[1, "Adobo"], [2, "Sinigang"], [5, "Bicol Express"], [15, "Halo-Halo"]];
-  let latest = 0;
-
-  const travel = (from, to) =>
-    calm.matches
-      ? Promise.resolve()
-      : $("signal").animate(
-          [{ top: from, opacity: 1 }, { top: to, opacity: 1 }],
-          { duration: 450, easing: "cubic-bezier(0.65, 0, 0.35, 1)" }
-        ).finished;
-
-  async function order(id) {
-    const turn = ++latest;
-    for (const button of $("dishes").children) button.setAttribute("aria-pressed", button.value === String(id));
-    $("request").textContent = `GET /api/foods/${id}`;
-    $("code").textContent = "";
-    $("reply").textContent = "";
-    await travel("0%", "100%");
-    if (turn !== latest) return; // another dish was picked meanwhile
-
-    const { status, data } = CookbookApi.request("GET", `/foods/${id}`, CookbookApi.TOKEN);
-    $("code").textContent = `${status} OK`;
-    $("reply").textContent = JSON.stringify(data, null, 2);
-    $("reply").scrollTop = 0;
-    await travel("100%", "0%");
-    if (turn !== latest) return;
-
-    $("recipe").replaceChildren(
-      el("h3", { textContent: data.food_name }),
-      el("p", { className: "origin", textContent: `${data.category_name}, ${data.origin_name}` }),
-      el("p", { textContent: data.instructions })
-    );
-  }
-
-  for (const [id, name] of DISHES) {
-    const button = el("button", { type: "button", value: id, textContent: name });
-    button.addEventListener("click", () => order(id));
-    $("dishes").append(button);
-  }
-  order(1);
 }
 
 // Projects are added after load, so jump to one linked directly in the address.

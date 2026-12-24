@@ -10,9 +10,26 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="bow-solid" viewBox="0 0 200 178"><path class="ribbon" fill-rule="evenodd" d="M100 60C80 26 42 6 19 19C-3 32 8 70 36 74C62 77 86 69 100 60ZM88 57C72 37 45 21 29 29C14 38 24 58 43 61C60 64 76 62 88 57Z"/><g transform="matrix(-1 0 0 1 200 0)"><path class="ribbon" fill-rule="evenodd" d="M100 60C80 26 42 6 19 19C-3 32 8 70 36 74C62 77 86 69 100 60ZM88 57C72 37 45 21 29 29C14 38 24 58 43 61C60 64 76 62 88 57Z"/></g><path class="ribbon" d="M97 62C92 90 82 106 63 124C54 133 58 143 47 155L64 162C69 148 72 140 83 127C98 109 102 86 103 62ZM99 62C102 92 116 108 126 126C134 141 128 153 136 173L153 164C146 149 150 137 142 121C130 98 112 88 106 62Z"/><path class="ribbon" d="M91 51C97 48 104 48 109 51C112 57 112 64 109 70C103 73 97 73 91 70C88 64 88 57 91 51Z"/></symbol>
+    <symbol id="bow-line" viewBox="0 0 200 178"><path class="satin" d="M100 60C80 26 42 6 19 19C-3 32 8 70 36 74C62 77 86 69 100 60Z"/><path class="fold" d="M88 57C72 37 45 21 29 29C14 38 24 58 43 61C60 64 76 62 88 57ZM91 59C78 56 66 50 57 43"/><g transform="matrix(-1 0 0 1 200 0)"><path class="satin" d="M100 60C80 26 42 6 19 19C-3 32 8 70 36 74C62 77 86 69 100 60Z"/><path class="fold" d="M88 57C72 37 45 21 29 29C14 38 24 58 43 61C60 64 76 62 88 57ZM91 59C78 56 66 50 57 43"/></g><path class="satin" d="M97 62C92 90 82 106 63 124C54 133 58 143 47 155L64 162C69 148 72 140 83 127C98 109 102 86 103 62ZM99 62C102 92 116 108 126 126C134 141 128 153 136 173L153 164C146 149 150 137 142 121C130 98 112 88 106 62Z"/><path class="fold" d="M100 68C96 92 86 110 70 128"/><path class="fold" d="M103 68C108 96 126 108 136 132"/><path class="ribbon" d="M91 51C97 48 104 48 109 51C112 57 112 64 109 70C103 73 97 73 91 70C88 64 88 57 91 51Z"/></symbol>
+    <symbol id="bow-mixed" viewBox="0 0 200 178"><path class="ribbon" fill-rule="evenodd" d="M100 60C80 26 42 6 19 19C-3 32 8 70 36 74C62 77 86 69 100 60ZM88 57C72 37 45 21 29 29C14 38 24 58 43 61C60 64 76 62 88 57Z"/><g transform="matrix(-1 0 0 1 200 0)"><path class="satin" d="M100 60C80 26 42 6 19 19C-3 32 8 70 36 74C62 77 86 69 100 60Z"/><path class="fold" d="M88 57C72 37 45 21 29 29C14 38 24 58 43 61C60 64 76 62 88 57ZM91 59C78 56 66 50 57 43"/></g><path class="satin" d="M97 62C92 90 82 106 63 124C54 133 58 143 47 155L64 162C69 148 72 140 83 127C98 109 102 86 103 62Z"/><path class="fold" d="M100 68C96 92 86 110 70 128"/><path class="ribbon" d="M99 62C102 92 116 108 126 126C134 141 128 153 136 173L153 164C146 149 150 137 142 121C130 98 112 88 106 62Z"/><path class="ribbon" d="M91 51C97 48 104 48 109 51C112 57 112 64 109 70C103 73 97 73 91 70C88 64 88 57 91 51Z"/></symbol>
+    <symbol id="bow-satin" viewBox="0 0 200 120"><path class="satin" d="M97 52C80 34 48 18 24 14C12 34 12 84 24 106C48 100 80 86 97 68Z"/><path class="fold" d="M90 56C74 48 58 44 44 43M90 64C76 70 62 76 50 78M24 14C34 40 34 80 24 106"/><g transform="matrix(-1 0 0 1 200 0)"><path class="satin" d="M97 52C80 34 48 18 24 14C12 34 12 84 24 106C48 100 80 86 97 68Z"/><path class="fold" d="M90 56C74 48 58 44 44 43M90 64C76 70 62 76 50 78M24 14C34 40 34 80 24 106"/></g><path class="ribbon" d="M91 51C97 48 104 48 109 51C112 57 112 64 109 70C103 73 97 73 91 70C88 64 88 57 91 51Z"/></symbol>
+  </svg>
   <a class="skip" href="#projects">Skip to projects</a>
 
   <header class="hero">
+    <div class="bows" aria-hidden="true">
+      <svg class="bow"><use href="#bow-solid"/></svg>
+      <svg class="bow"><use href="#bow-line"/></svg>
+      <svg class="bow"><use href="#bow-satin"/></svg>
+      <svg class="bow"><use href="#bow-mixed"/></svg>
+      <svg class="bow"><use href="#bow-line"/></svg>
+      <svg class="bow"><use href="#bow-solid"/></svg>
+      <svg class="bow"><use href="#bow-satin"/></svg>
+      <svg class="bow"><use href="#bow-mixed"/></svg>
+      <svg class="bow"><use href="#bow-solid"/></svg>
+    </div>
     <nav aria-label="Main">
       <a href="#projects">Projects</a>
       <a href="#about">About</a>
@@ -22,18 +39,6 @@
       <h1>Diana Mae Cabradilla</h1>
       <p>I’m an IT student from La Union, Philippines. I build web apps and the APIs behind them.</p>
       <a class="button" href="#projects">See my projects</a>
-    </div>
-    <div class="exchange">
-      <section class="app" aria-label="Recipe app">
-        <h2>What are we cooking?</h2>
-        <div id="dishes" role="group" aria-label="Dishes"></div>
-        <div id="recipe" role="status"></div>
-      </section>
-      <div class="wire" aria-hidden="true"><span>request</span><i id="signal"></i><span>response</span></div>
-      <section class="api" aria-label="Cookbook API">
-        <p><span id="request"></span> <b id="code"></b></p>
-        <pre id="reply" tabindex="0" aria-label="API response"></pre>
-      </section>
     </div>
   </header>
 
@@ -45,6 +50,7 @@
     </section>
 
     <section id="about">
+      <div class="bows" aria-hidden="true"><svg class="bow"><use href="#bow-mixed"/></svg><svg class="bow"><use href="#bow-line"/></svg></div>
       <h2>About</h2>
       <div>
         <p>I work with PHP, MySQL, JavaScript, HTML, CSS and Git.</p>
@@ -53,7 +59,6 @@
     </section>
   </main>
 
-  <script src="demos/cookbook-api/api.js"></script>
   <script src="projects.js"></script>
   <script src="main.js"></script>
 </body>
