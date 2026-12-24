@@ -83,6 +83,16 @@ function makePc(project) {
   return pc;
 }
 
+// A short how-to: one small picture and one line per step.
+function makeSteps(steps) {
+  const items = steps.map(([picture, text]) => {
+    const icon = el("span", { className: "step-icon", innerHTML: `<svg><use href="#step-${picture}"/></svg>` });
+    icon.setAttribute("aria-hidden", "true");
+    return el("li", {}, icon, text);
+  });
+  return el("ol", { className: "steps" }, ...items);
+}
+
 for (const project of PROJECTS) {
   const article = el(
     "article",
@@ -91,7 +101,7 @@ for (const project of PROJECTS) {
       "div",
       { className: "details" },
       el("h3", { textContent: project.name }),
-      el("p", { textContent: project.description })
+      project.steps ? makeSteps(project.steps) : el("p", { textContent: project.description })
     )
   );
   if (project.demo) {

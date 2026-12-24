@@ -119,6 +119,10 @@ article {
 }
 article:last-child { padding-bottom: 0; }
 h3 { margin-bottom: 1.25rem; font-size: clamp(1.625rem, 2.4vw, 2.75rem); font-weight: 700; color: var(--rose); }
+.steps { display: grid; gap: 0.75rem; padding: 0; list-style: none; }
+.steps li { display: flex; align-items: center; gap: 1rem; line-height: 1.35; }
+.step-icon { flex: none; width: 2.75rem; height: 2.75rem; padding: 0.25rem; border-radius: 10px; background: #070b14; }
+.step-icon svg { display: block; width: 100%; height: 100%; }
 .links { margin-top: 1.25rem; font-weight: 600; }
 .links a:hover { color: var(--rose); }
 
@@ -126,10 +130,32 @@ h3 { margin-bottom: 1.25rem; font-size: clamp(1.625rem, 2.4vw, 2.75rem); font-we
 .pc { width: 100%; min-width: 0; max-width: 38rem; justify-self: end; }
 .top-bow { position: absolute; z-index: 1; left: 50%; bottom: calc(100% - 1.1rem); width: 5.5rem; translate: -50%; }
 .top-bow .bow { aspect-ratio: 200 / 120; }
-.monitor { position: relative; padding: 0.75rem 0.75rem 0; border-radius: 16px; background: #6f6c74; }
-.screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 6px; background: #fff0f6; }
+.monitor {
+  position: relative;
+  padding: 0.75rem 0.75rem 0;
+  border-radius: 16px;
+  /* Brushed gray metal: a soft sheen over fine vertical grain */
+  background:
+    linear-gradient(100deg, rgb(255 255 255 / 0.28), transparent 30%, rgb(255 255 255 / 0.16) 62%, rgb(0 0 0 / 0.08)),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 3px),
+    linear-gradient(#96939b, #75727a);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.7),
+    inset 0 -2px 2px rgb(0 0 0 / 0.3),
+    0 22px 34px -14px rgb(92 18 54 / 0.45);
+}
+.screen { box-shadow: 0 0 0 0.3rem #111013, 0 0 0 calc(0.3rem + 1px) rgb(255 255 255 / 0.35); position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 6px; background: #fff0f6; }
 .screen iframe { position: absolute; inset: 0 auto auto 0; border: 0; transform-origin: 0 0; visibility: hidden; }
 .on .screen iframe { visibility: visible; }
+/* Light falling across the glass; it never blocks clicks */
+.screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(115deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03) 32%, transparent 32.3%);
+  pointer-events: none;
+}
 .screen::after { content: ""; position: absolute; inset: 0; background: #ffffff; opacity: 0; pointer-events: none; }
 
 .power { display: grid; place-items: center; width: 2.75rem; height: 2.25rem; margin: 0 auto; padding: 0; border: 0; background: none; cursor: pointer; }
@@ -138,7 +164,7 @@ h3 { margin-bottom: 1.25rem; font-size: clamp(1.625rem, 2.4vw, 2.75rem); font-we
 .power:hover::before { background: #fff; }
 .power:focus-visible { outline-color: var(--pink); outline-offset: -4px; }
 
-.stand { width: 22%; height: clamp(1.25rem, 3vw, 2.5rem); margin: 0 auto; background: #8f8c95; clip-path: polygon(22% 0, 78% 0, 84% 78%, 100% 78%, 100% 100%, 0 100%, 0 78%, 16% 78%); }
+.stand { width: 40%; aspect-ratio: 400 / 118; margin: 0 auto; background: url("assets/stand.svg") center / contain no-repeat; }
 .note { max-width: none; margin-top: 1rem; font-size: 1rem; text-align: center; color: #8a3d62; }
 
 #about { background: var(--pink); }
@@ -167,7 +193,7 @@ h3 { margin-bottom: 1.25rem; font-size: clamp(1.625rem, 2.4vw, 2.75rem); font-we
   .hero .bow:nth-child(8) { --y: 84%; }
 }
 @media (max-width: 1100px) {
-  article { grid-template-columns: 1fr; }
+  article { grid-template-columns: 1fr; row-gap: 3.5rem; }
   .pc { justify-self: center; }
 }
 @media (max-width: 600px) {

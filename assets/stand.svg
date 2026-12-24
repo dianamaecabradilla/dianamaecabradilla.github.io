@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 118">
+  <defs>
+    <linearGradient id="neck"><stop offset="0" stop-color="#77727c"/><stop offset=".12" stop-color="#c9c5cd"/><stop offset=".42" stop-color="#e9e7eb"/><stop offset=".8" stop-color="#b3aeb8"/><stop offset="1" stop-color="#6d6872"/></linearGradient>
+    <linearGradient id="shade" x2="0" y2="1"><stop offset="0" stop-color="#17101a" stop-opacity=".75"/><stop offset=".45" stop-color="#17101a" stop-opacity="0"/></linearGradient>
+    <linearGradient id="plate"><stop offset="0" stop-color="#a9a4ae"/><stop offset=".35" stop-color="#f1eff2"/><stop offset=".65" stop-color="#d6d2d9"/><stop offset="1" stop-color="#9d98a3"/></linearGradient>
+    <linearGradient id="edge"><stop offset="0" stop-color="#5f5a64"/><stop offset=".4" stop-color="#a7a2ac"/><stop offset="1" stop-color="#57525c"/></linearGradient>
+    <radialGradient id="floor"><stop offset=".35" stop-color="#5c1236" stop-opacity=".42"/><stop offset="1" stop-color="#5c1236" stop-opacity="0"/></radialGradient>
+    <radialGradient id="foot"><stop offset=".4" stop-color="#2b2130" stop-opacity=".5"/><stop offset="1" stop-color="#2b2130" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="200" cy="101" rx="195" ry="16" fill="url(#floor)"/>
+  <path d="M75 86v6a125 14 0 0 0 250 0v-6Z" fill="url(#edge)"/>
+  <ellipse cx="200" cy="86" rx="125" ry="14" fill="url(#plate)"/>
+  <ellipse cx="200" cy="88" rx="68" ry="8" fill="url(#foot)"/>
+  <path d="M150 0H250L244 84a44 5 0 0 1-88 0Z" fill="url(#neck)"/>
+  <path d="M150 0H250L244 84a44 5 0 0 1-88 0Z" fill="url(#shade)"/>
+</svg>
